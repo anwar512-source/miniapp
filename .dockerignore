@@ -1,0 +1,4 @@
+.git
+.gitignore
+*.md
+k8s/

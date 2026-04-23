@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: miniapp
+  namespace: miniapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: miniapp
+  template:
+    metadata:
+      labels:
+        app: miniapp
+    spec:
+      containers:
+        - name: miniapp
+          image: test-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_PATH
+              value: /var/www/html/data/app.db
+          volumeMounts:
+            - name: sqlite-data
+              mountPath: /var/www/html/data
+          readinessProbe:
+            httpGet:
+              path: /login.php
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: sqlite-data
+          emptyDir: {}
